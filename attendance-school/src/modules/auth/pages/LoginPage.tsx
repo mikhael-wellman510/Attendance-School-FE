@@ -16,7 +16,7 @@ export default function LoginPage() {
 
             <input
               name="email"
-
+              autoComplete="username"
               className="mt-1 w-full rounded border p-2"
             />
           </div>
@@ -28,7 +28,7 @@ export default function LoginPage() {
               type="password"
 
               name="password"
-
+              autoComplete="current-password"
               className="mt-1 w-full rounded border p-2"
             />
           </div>

@@ -18,13 +18,13 @@ export const router = createBrowserRouter([
 
     loader: guestLoader,
 
-    action: loginAction,
-
     children: [
       {
         index: true,
 
         element: <LoginPage />,
+
+        action: loginAction,
       },
     ],
   },

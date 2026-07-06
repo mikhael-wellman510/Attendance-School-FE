@@ -1,6 +1,7 @@
 import type { User } from "@/modules/auth/types/auth.types";
 import { create } from "zustand";
 
+// ini zutand
 interface AuthState {
   user: User | null;
 

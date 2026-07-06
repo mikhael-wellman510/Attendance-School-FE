@@ -1,5 +1,5 @@
 import { apiClient } from "@/core/network/api-client";
-import type { LoginRequest, LoginResponse } from "../types/auth.types";
+import type { LoginRequest, LoginResponse, User } from "../types/auth.types";
 import type { ApiResponse } from "@/shared/types/api-response";
 
 export const loginApi = async (
@@ -9,6 +9,14 @@ export const loginApi = async (
     "/auth/login",
     payload,
   );
+
+  console.log("data : ", data);
+
+  return data.data;
+};
+
+export const getMe = async (): Promise<User> => {
+  const { data } = await apiClient.get<ApiResponse<User>>("/auth/me");
 
   return data.data;
 };
