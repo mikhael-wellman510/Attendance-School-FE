@@ -28,3 +28,6 @@ npx husky init
 npm install -D lint-staged
 npm install -D @commitlint/cli
 npm install -D @commitlint/config-conventional
+
+sumber :
+https://chatgpt.com/c/6a4b7e48-0444-83ec-862d-3ab0f082e1e0

@@ -1,0 +1,12 @@
+import { tokenStorage } from "@/core/storage/token-storage";
+import type { InternalAxiosRequestConfig } from "axios";
+
+export const requestInterceptor = (config: InternalAxiosRequestConfig) => {
+  const token = tokenStorage.get();
+
+  if (token) {
+    config.headers.Authorization = `Bearer ${token}`;
+  }
+
+  return config;
+};

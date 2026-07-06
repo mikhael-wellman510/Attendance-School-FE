@@ -1,5 +1,9 @@
+import env from "@/config/env";
+
 function App() {
   console.log("cek");
+
+  console.log("env ", env);
 
   return (
     <>
