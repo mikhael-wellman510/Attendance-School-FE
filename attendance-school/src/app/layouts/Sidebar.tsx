@@ -1,5 +1,6 @@
 import { appRoutes } from "@/app/router/route-config";
 import { useAuthStore } from "@/modules/auth/store/auth.store";
+
 import { NavLink } from "react-router";
 
 export default function Sidebar() {

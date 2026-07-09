@@ -10,8 +10,6 @@ export const loginApi = async (
     payload,
   );
 
-  console.log("data : ", data);
-
   return data.data;
 };
 

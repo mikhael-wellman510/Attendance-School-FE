@@ -36,12 +36,9 @@ export const router = createBrowserRouter([
 
     element: <DashboardLayout />,
 
-    children: appRoutes.map((route) => ({
-      path: route.path,
-
-      loader: roleLoader(route.roles),
-
-      element: route.element,
+    children: appRoutes.map(({ roles, ...appRoutes }) => ({
+      ...appRoutes,
+      loader: roleLoader(roles),
     })),
   },
 
