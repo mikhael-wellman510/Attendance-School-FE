@@ -1,32 +1,33 @@
-# React + TypeScript + Vite
+npm install react-router
+npm install @tanstack/react-query
+npm install axios
+npm install react-hook-form
+npm install zod
+npm install @hookform/resolvers
+npm install zustand
+npm install jwt-decode
+npm install js-cookie
+npm install sonner
+npm install clsx
+npm install dayjs
+npm install -D @types/node
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Development dependencys
 
-Currently, two official plugins are available:
+npm install -D eslint
+npm install -D prettier
+npm install -D eslint-config-prettier
+npm install -D eslint-plugin-react-hooks
+npm install -D eslint-plugin-react-refresh
+npm install -D @typescript-eslint/parser
+npm install -D @typescript-eslint/eslint-plugin
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+npm install -D husky
+npx husky init
 
-## React Compiler
+npm install -D lint-staged
+npm install -D @commitlint/cli
+npm install -D @commitlint/config-conventional
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `oxlint-tsgolint` and editing `.oxlintrc.json`:
-
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
-```
-
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+sumber :
+https://chatgpt.com/c/6a4b7e48-0444-83ec-862d-3ab0f082e1e0
