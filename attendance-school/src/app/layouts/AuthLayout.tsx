@@ -1,3 +1,5 @@
+import PageLoader from "@/modules/loader/PageLoader";
+import { Suspense } from "react";
 import { Outlet } from "react-router";
 
 const AuthLayout = () => {
@@ -5,7 +7,9 @@ const AuthLayout = () => {
     <div>
       <p>Auth Layout</p>
       <div>
-        <Outlet />
+        <Suspense fallback={<PageLoader />}>
+          <Outlet />
+        </Suspense>
       </div>
     </div>
   );

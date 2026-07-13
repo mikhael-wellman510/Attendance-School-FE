@@ -1,8 +1,10 @@
 import type { AppRoute } from "@/app/router/route-type";
+import {
+  DeviceDetailPageLazy,
+  DeviceEditPageLazy,
+  DevicePageLazy,
+} from "@/modules/Device/device-lazy";
 
-import DeviceDetailPages from "@/modules/Device/pages/DeviceDetailPages";
-import DeviceEditPages from "@/modules/Device/pages/DeviceEditPages";
-import DeviceListPages from "@/modules/Device/pages/DeviceListPages";
 import { Role } from "@/shared/constants/roles";
 
 export const deviceRoutes: AppRoute = {
@@ -23,7 +25,7 @@ export const deviceRoutes: AppRoute = {
   children: [
     {
       index: true,
-      element: <DeviceListPages />,
+      Component: DevicePageLazy,
     },
     // {
     //   path: "create",
@@ -31,11 +33,11 @@ export const deviceRoutes: AppRoute = {
     // },
     {
       path: ":id",
-      element: <DeviceDetailPages />,
+      Component: DeviceDetailPageLazy,
     },
     {
       path: ":id/edit",
-      element: <DeviceEditPages />,
+      Component: DeviceEditPageLazy,
     },
   ],
 };

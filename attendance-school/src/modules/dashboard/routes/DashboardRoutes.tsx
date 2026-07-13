@@ -1,7 +1,10 @@
 import type { AppRoute } from "@/app/router/route-type";
-import DashboardDetailPages from "@/modules/dashboard/pages/DashboardDetailPages";
-import DashboardEditPages from "@/modules/dashboard/pages/DashboardEditPages";
-import DashboardListPages from "@/modules/dashboard/pages/DashboardListPages";
+import {
+  DashboardDetailPageLazy,
+  DashboardEditPageLazy,
+  DashboardPageLazy,
+} from "@/modules/dashboard/dashboard-lazy";
+
 import { Role } from "@/shared/constants/roles";
 
 export const dashboardRoutes: AppRoute = {
@@ -22,19 +25,15 @@ export const dashboardRoutes: AppRoute = {
   children: [
     {
       index: true,
-      element: <DashboardListPages />,
+      Component: DashboardPageLazy,
     },
-    // {
-    //   path: "create",
-    //   element: <StudentCreatePage />,
-    // },
     {
       path: ":id",
-      element: <DashboardDetailPages />,
+      Component: DashboardDetailPageLazy,
     },
     {
       path: ":id/edit",
-      element: <DashboardEditPages />,
+      Component: DashboardEditPageLazy,
     },
   ],
 };

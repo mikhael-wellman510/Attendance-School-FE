@@ -1,6 +1,6 @@
-import React from "react";
-
 const DashboardEditPages = () => {
+  console.log("Dashboard edit pages render");
+
   return (
     <div>
       <p>Dashboard Edit Pages</p>

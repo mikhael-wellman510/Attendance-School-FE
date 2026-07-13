@@ -3,6 +3,7 @@ import DashboardDetailPages from "@/modules/dashboard/pages/DashboardDetailPages
 import DashboardEditPages from "@/modules/dashboard/pages/DashboardEditPages";
 import DashboardListPages from "@/modules/dashboard/pages/DashboardListPages";
 import SettingPages from "@/modules/setting/pages/SettingPages";
+import { SettingPageLazy } from "@/modules/setting/setting-lazy";
 import { Role } from "@/shared/constants/roles";
 
 export const settingRoutes: AppRoute = {
@@ -23,7 +24,7 @@ export const settingRoutes: AppRoute = {
   children: [
     {
       index: true,
-      element: <SettingPages />,
+      Component: SettingPageLazy,
     },
     // // {
     // //   path: "create",

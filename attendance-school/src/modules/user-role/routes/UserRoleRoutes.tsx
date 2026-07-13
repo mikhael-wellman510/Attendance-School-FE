@@ -1,6 +1,7 @@
 import type { AppRoute } from "@/app/router/route-type";
 
 import UserRole from "@/modules/user-role/pages/UserRole";
+import { UserRoleLazy } from "@/modules/user-role/user-role-lazy";
 import { Role } from "@/shared/constants/roles";
 
 export const userRoleRoutes: AppRoute = {
@@ -21,7 +22,7 @@ export const userRoleRoutes: AppRoute = {
   children: [
     {
       index: true,
-      element: <UserRole />,
+      Component: UserRoleLazy,
     },
     // // {
     // //   path: "create",

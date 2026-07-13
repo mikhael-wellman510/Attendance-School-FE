@@ -1,4 +1,5 @@
 import type { AppRoute } from "@/app/router/route-type";
+import { BackupPageLazy } from "@/modules/backup/backup-lazy";
 import BackupPages from "@/modules/backup/pages/BackupPages";
 
 import { Role } from "@/shared/constants/roles";
@@ -21,7 +22,7 @@ export const backupRoutes: AppRoute = {
   children: [
     {
       index: true,
-      element: <BackupPages />,
+      Component: BackupPageLazy,
     },
     // // {
     // //   path: "create",

@@ -1,5 +1,6 @@
 import type { AppRoute } from "@/app/router/route-type";
-import ActivityPages from "@/modules/activity/pages/ActivityPages";
+import { ActivityPageLazy } from "@/modules/activity/lazy";
+
 import { Role } from "@/shared/constants/roles";
 
 export const activityRoutes: AppRoute = {
@@ -20,7 +21,8 @@ export const activityRoutes: AppRoute = {
   children: [
     {
       index: true,
-      element: <ActivityPages />,
+      // ini ambil dari lazy
+      Component: ActivityPageLazy,
     },
     // // {
     // //   path: "create",

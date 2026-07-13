@@ -5,6 +5,11 @@ import DashboardListPages from "@/modules/dashboard/pages/DashboardListPages";
 import TeacherDetailPages from "@/modules/teacher/pages/TeacherDetailPages";
 import TeacherEditPages from "@/modules/teacher/pages/TeacherEditPages";
 import TeacherListPages from "@/modules/teacher/pages/TeacherListPages";
+import {
+  TeacherDetailPageLazy,
+  TeacherEditPageLazy,
+  TeacherPageLazy,
+} from "@/modules/teacher/teacher-lazy";
 import { Role } from "@/shared/constants/roles";
 
 export const teacherRoutes: AppRoute = {
@@ -25,7 +30,7 @@ export const teacherRoutes: AppRoute = {
   children: [
     {
       index: true,
-      element: <TeacherListPages />,
+      Component: TeacherPageLazy,
     },
     // {
     //   path: "create",
@@ -33,11 +38,11 @@ export const teacherRoutes: AppRoute = {
     // },
     {
       path: ":id",
-      element: <TeacherDetailPages />,
+      Component: TeacherDetailPageLazy,
     },
     {
       path: ":id/edit",
-      element: <TeacherEditPages />,
+      Component: TeacherEditPageLazy,
     },
   ],
 };
