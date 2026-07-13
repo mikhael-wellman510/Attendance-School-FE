@@ -1,5 +1,3 @@
-import React from "react";
-
 const BackupPages = () => {
   return (
     <div>

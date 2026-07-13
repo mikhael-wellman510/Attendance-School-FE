@@ -1,5 +1,6 @@
 import Sidebar from "@/app/layouts/Sidebar";
-import React from "react";
+import PageLoader from "@/modules/loader/PageLoader";
+import React, { Suspense } from "react";
 import { Outlet } from "react-router";
 
 const DashboardLayout = () => {
@@ -8,7 +9,10 @@ const DashboardLayout = () => {
       <div>
         <Sidebar />
       </div>
-      <Outlet />
+      <Suspense fallback={<PageLoader />}>
+        <Outlet />
+      </Suspense>
+
       <div>
         <p>BUtton</p>
       </div>

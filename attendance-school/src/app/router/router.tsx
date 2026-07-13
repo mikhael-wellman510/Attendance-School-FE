@@ -14,7 +14,7 @@ export const router = createBrowserRouter([
   {
     path: "/login",
 
-    element: <AuthLayout />,
+    Component: AuthLayout,
 
     loader: guestLoader,
 
@@ -22,7 +22,7 @@ export const router = createBrowserRouter([
       {
         index: true,
 
-        element: <LoginPage />,
+        Component: LoginPage,
 
         action: loginAction,
       },
@@ -34,7 +34,7 @@ export const router = createBrowserRouter([
 
     loader: authLoader,
 
-    element: <DashboardLayout />,
+    Component: DashboardLayout,
 
     children: appRoutes.map(({ roles, ...appRoutes }) => ({
       ...appRoutes,

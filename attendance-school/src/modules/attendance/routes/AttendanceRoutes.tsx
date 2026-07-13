@@ -1,8 +1,9 @@
 import type { AppRoute } from "@/app/router/route-type";
-import AttendanceDetailPages from "@/modules/attendance/pages/AttendanceDetailPages";
-import AttendanceEditPages from "@/modules/attendance/pages/AttendanceEditPages";
-import AttendanceListPages from "@/modules/attendance/pages/AttendanceListPages";
-import StudentListPages from "@/modules/student/pages/StudentListPages";
+import {
+  AttendanceDetailPageLazy,
+  AttendanceEditPageLazy,
+  AttendancePageLazy,
+} from "@/modules/attendance/attendance-lazy";
 import { Role } from "@/shared/constants/roles";
 
 export const attendanceRoutes: AppRoute = {
@@ -23,15 +24,15 @@ export const attendanceRoutes: AppRoute = {
   children: [
     {
       index: true,
-      element: <AttendanceListPages />,
+      Component: AttendancePageLazy,
     },
     {
       path: "id/edit",
-      element: <AttendanceEditPages />,
+      Component: AttendanceEditPageLazy,
     },
     {
       path: ":id",
-      element: <AttendanceDetailPages />,
+      Component: AttendanceDetailPageLazy,
     },
   ],
 };

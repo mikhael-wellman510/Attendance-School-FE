@@ -2,6 +2,11 @@ import type { AppRoute } from "@/app/router/route-type";
 import ReportDetailPages from "@/modules/reports/pages/ReportDetailPages";
 import ReportEditPages from "@/modules/reports/pages/ReportEditPages";
 import ReportListPages from "@/modules/reports/pages/ReportListPages";
+import {
+  ReportDetailPageLazy,
+  ReportEditPageLazy,
+  ReportPageLazy,
+} from "@/modules/reports/report-lazy";
 import { Role } from "@/shared/constants/roles";
 
 export const reportRoutes: AppRoute = {
@@ -22,7 +27,7 @@ export const reportRoutes: AppRoute = {
   children: [
     {
       index: true,
-      element: <ReportListPages />,
+      Component: ReportPageLazy,
     },
     // {
     //   path: "create",
@@ -30,11 +35,11 @@ export const reportRoutes: AppRoute = {
     // },
     {
       path: ":id",
-      element: <ReportDetailPages />,
+      Component: ReportDetailPageLazy,
     },
     {
       path: ":id/edit",
-      element: <ReportEditPages />,
+      Component: ReportEditPageLazy,
     },
   ],
 };

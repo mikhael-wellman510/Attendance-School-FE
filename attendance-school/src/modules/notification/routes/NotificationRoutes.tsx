@@ -1,7 +1,10 @@
 import type { AppRoute } from "@/app/router/route-type";
-import DashboardDetailPages from "@/modules/dashboard/pages/DashboardDetailPages";
-import DashboardEditPages from "@/modules/dashboard/pages/DashboardEditPages";
-import DashboardListPages from "@/modules/dashboard/pages/DashboardListPages";
+
+import {
+  NotificationDetailPageLazy,
+  NotificationEditPageLazy,
+  NotificationPageLazy,
+} from "@/modules/notification/notification-lazy";
 import { Role } from "@/shared/constants/roles";
 
 export const notificationRoutes: AppRoute = {
@@ -22,7 +25,7 @@ export const notificationRoutes: AppRoute = {
   children: [
     {
       index: true,
-      element: <DashboardListPages />,
+      Component: NotificationPageLazy,
     },
     // {
     //   path: "create",
@@ -30,11 +33,11 @@ export const notificationRoutes: AppRoute = {
     // },
     {
       path: ":id",
-      element: <DashboardDetailPages />,
+      Component: NotificationDetailPageLazy,
     },
     {
       path: ":id/edit",
-      element: <DashboardEditPages />,
+      Component: NotificationEditPageLazy,
     },
   ],
 };
