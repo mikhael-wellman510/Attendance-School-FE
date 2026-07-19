@@ -1,15 +1,18 @@
 import { appRoutes } from "@/app/router/route-config";
 import { useAuthStore } from "@/modules/auth/store/auth.store";
-import { LayoutDashboard, LayoutDashboardIcon } from "lucide-react";
+
+import { AiOutlineDashboard } from "react-icons/ai";
 import { PiStudentBold } from "react-icons/pi";
 import { GiTeacher } from "react-icons/gi";
+import { RiCalendarScheduleLine } from "react-icons/ri";
+import { TbDeviceComputerCamera } from "react-icons/tb";
+import { BsFillPersonLinesFill } from "react-icons/bs";
 import { SiGoogleclassroom } from "react-icons/si";
-import { AiFillSchedule } from "react-icons/ai";
-import { MdDashboard } from "react-icons/md";
-import { FaSchool } from "react-icons/fa6";
-import { FiLogOut } from "react-icons/fi";
-import { NavLink } from "react-router";
-import StudentIcon from "@/assets/images/student.svg";
+import { IoSettingsSharp } from "react-icons/io5";
+import { MdSummarize } from "react-icons/md";
+import { RiFolderSettingsFill } from "react-icons/ri";
+import { IoLogOut } from "react-icons/io5";
+import School from "@/assets/images/smk1.png";
 
 export default function Sidebar() {
   const user = useAuthStore((state) => state.user);
@@ -23,76 +26,124 @@ export default function Sidebar() {
 
   return (
     <>
-      <aside className="flex flex-col h-screen bg-sidebar w-60">
-        <header className="flex flex-col justify-center items-center   py-4 px-2 gap-2">
-          <div className="">
-            <FaSchool className="text-white" />
+      <div className="flex h-screen gap-4 flex-col w-60 justify-between px-4 py-4 bg-[#081b3b] rounded-r-lg">
+        {/* head */}
+        <div className="flex flex-col items-center pb-2 gap-2">
+          <div>
+            <img src={School} alt="Logo Smk" className="h-20 w-20" />
           </div>
-          <div className="text-white">
-            <p>School Attendance</p>
+          <div>
+            <p className="text-xl font-semibold text-white">
+              Attendance School
+            </p>
           </div>
-        </header>
-        <nav className="flex-1 overflow-y-auto px-6 py-1 sidebar-scroll ">
-          <div className="flex items-center gap-4  px-2 py-2 ">
-            <MdDashboard className="text-white" />
-            <p className="text-white">Dashboard</p>
+        </div>
+        {/* Daftar isi sidebar */}
+        <div className="flex flex-1 overflow-y-auto menu-scroll flex-col gap-2 px-1">
+          <div className="flex items-center gap-4 cursor-pointer rounded-lg p-2 hover:bg-[#29487a]">
+            <div>
+              <AiOutlineDashboard className="text-white text-xl" />
+            </div>
+            <div>
+              <p className="text-[11px] font-semibold text-white">Dashboard</p>
+            </div>
           </div>
-          <div className="flex items-center  gap-4  px-2 py-2 ">
-            <PiStudentBold className="text-white" />
-            <p className="text-white">Student</p>
+          <div className="flex items-center gap-4 cursor-pointer rounded-lg p-2 hover:bg-[#29487a]">
+            <div>
+              <PiStudentBold className="text-white text-xl" />
+            </div>
+            <div>
+              <p className="text-[11px] font-semibold text-white">Student</p>
+            </div>
           </div>
-          <div className="flex items-center  gap-4  px-2 py-2">
-            <GiTeacher className="text-white" />
-            <p className="text-white">Dashboard</p>
+          <div className="flex items-center gap-4 cursor-pointer rounded-lg p-2 hover:bg-[#29487a]">
+            <div>
+              <GiTeacher className="text-white text-xl" />
+            </div>
+            <div>
+              <p className="text-[11px] font-semibold text-white">Teacher</p>
+            </div>
           </div>
-          <div className="flex items-center  gap-4  px-2 py-2">
-            <SiGoogleclassroom className="text-white" />
-            <p className="text-white">Class Room</p>
+          <div className="flex items-center gap-4 cursor-pointer rounded-lg p-2 hover:bg-[#29487a]">
+            <div>
+              <SiGoogleclassroom className="text-white text-xl" />
+            </div>
+            <div>
+              <p className="text-[11px] font-semibold text-white">Class</p>
+            </div>
           </div>
-          <div className="flex items-center  gap-4  px-2 py-2">
-            <AiFillSchedule className="text-white" />
-            <p className="text-white">Jadwal</p>
+          <div className="flex items-center gap-4 cursor-pointer rounded-lg p-2 hover:bg-[#29487a]">
+            <div>
+              <RiCalendarScheduleLine className="text-white text-xl" />
+            </div>
+            <div>
+              <p className="text-[11px] font-semibold text-white">
+                Class Schedule
+              </p>
+            </div>
           </div>
-          <div className="flex items-center  gap-4  px-2 py-2">
-            <AiFillSchedule className="text-white" />
-            <p className="text-white">Jadwal</p>
+          <div className="flex items-center gap-4 cursor-pointer rounded-lg p-2 hover:bg-[#29487a]">
+            <div>
+              <TbDeviceComputerCamera className="text-white text-xl" />
+            </div>
+            <div>
+              <p className="text-[11px] font-semibold text-white">Device</p>
+            </div>
           </div>
-          <div className="flex items-center  gap-4  px-2 py-2">
-            <AiFillSchedule className="text-white" />
-            <p className="text-white">Jadwal</p>
+          <div className="flex items-center gap-4 cursor-pointer rounded-lg p-2 hover:bg-[#29487a]">
+            <div>
+              <BsFillPersonLinesFill className="text-white text-xl" />
+            </div>
+            <div>
+              <p className="text-[11px] font-semibold text-white">
+                Real-Time Attendance
+              </p>
+            </div>
           </div>
-          <div className="flex items-center  gap-4  px-2 py-2">
-            <AiFillSchedule className="text-white" />
-            <p className="text-white">Jadwal</p>
+          <div className="flex items-center gap-4 cursor-pointer rounded-lg p-2 hover:bg-[#29487a]">
+            <div>
+              <MdSummarize className="text-white text-xl" />
+            </div>
+            <div>
+              <p className="text-[11px] font-semibold text-white">
+                Attendance Summary
+              </p>
+            </div>
           </div>
-          <div className="flex items-center  gap-4  px-2 py-2">
-            <AiFillSchedule className="text-white" />
-            <p className="text-white">Jadwal</p>
+          <div className="flex items-center gap-4 cursor-pointer rounded-lg p-2 hover:bg-[#29487a]">
+            <div>
+              <RiFolderSettingsFill className="text-white text-xl" />
+            </div>
+            <div>
+              <p className="text-[11px] font-semibold text-white">
+                Attendance Settings
+              </p>
+            </div>
           </div>
-          <div className="flex items-center  gap-4  px-2 py-2">
-            <AiFillSchedule className="text-white" />
-            <p className="text-white">Jadwal</p>
+          <div className="flex items-center gap-4 cursor-pointer rounded-lg p-2 hover:bg-[#29487a]">
+            <div>
+              <IoSettingsSharp className="text-white text-xl" />
+            </div>
+            <div>
+              <p className="text-[11px] font-semibold text-white">
+                School Settings
+              </p>
+            </div>
           </div>
-          <div className="flex items-center  gap-4  px-2 py-2">
-            <AiFillSchedule className="text-white" />
-            <p className="text-white">Jadwal</p>
-          </div>
-          <div className="flex items-center  gap-4  px-2 py-2">
-            <AiFillSchedule className="text-white" />
-            <p className="text-white">Jadwal</p>
-          </div>
-          <div className="flex items-center  gap-4  px-2 py-2">
-            <AiFillSchedule className="text-white" />
-            <p className="text-white">Jadwal</p>
-          </div>
-        </nav>
-        <div className="flex h-20 items-end  px-8 pb-4 gap-3">
-          <FiLogOut className="text-white size-5" />
-          <p className="text-white">Logout</p>
         </div>
 
-        {/*         
-        {menus.map((route) => {
+        {/* Logout */}
+        <div className="flex px-4 items-center gap-4 cursor-pointer rounded-lg p-2 hover:bg-[#29487a]">
+          <div>
+            <IoLogOut className="text-white text-xl" />
+          </div>
+          <div>
+            <p className="text-[11px] font-semibold text-white">Logout</p>
+          </div>
+        </div>
+      </div>
+
+      {/* {menus.map((route) => {
           const icon = route.icon;
 
           return (
@@ -103,7 +154,6 @@ export default function Sidebar() {
             </NavLink>
           );
         })} */}
-      </aside>
     </>
   );
 }

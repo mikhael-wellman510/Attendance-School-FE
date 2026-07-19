@@ -6,15 +6,13 @@ import { Outlet } from "react-router";
 
 const DashboardLayout = () => {
   return (
-    <div className="flex h-screen">
-      <div className="">
-        <Sidebar />
-      </div>
+    <div className="flex">
+      <Sidebar />
 
-      <div className="flex bg-orange-100 flex-1 flex-col  overflow-hidden">
+      <div className="flex flex-col flex-1 ">
         <Header />
 
-        <div className="flex bg-gray-100">
+        <div className="bg-gray-100">
           <Suspense fallback={<PageLoader />}>
             <Outlet />
           </Suspense>
