@@ -1,1 +1,37 @@
 @import "tailwindcss";
+
+/* @layer base {
+  html {
+    @apply font-sans;
+  }
+} */
+
+@theme {
+  --font-sans: "Inter", sans-serif;
+  --color-sidebar: #0a2652
+    /* --color-primary: #3b82f6;
+  --color-secondary: #9333ea;
+  --color-success: #22c55e;
+  --color-danger: #ef4444; */;
+}
+.menu-scroll::-webkit-scrollbar {
+  width: 4px;
+}
+
+.menu-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.menu-scroll::-webkit-scrollbar-thumb {
+  background: #5b6b88;
+  border-radius: 9999px;
+}
+
+.menu-scroll::-webkit-scrollbar-thumb:hover {
+  background: #8aa0c5;
+}
+
+.menu-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: #5b6b88 transparent;
+}

@@ -6,6 +6,7 @@ import {
 } from "@/modules/dashboard/dashboard-lazy";
 
 import { Role } from "@/shared/constants/roles";
+import { AiOutlineDashboard } from "react-icons/ai";
 
 export const dashboardRoutes: AppRoute = {
   id: "dashboard",
@@ -14,7 +15,7 @@ export const dashboardRoutes: AppRoute = {
 
   label: "Dashboard",
 
-  icon: "dashboard-icon",
+  icon: AiOutlineDashboard,
 
   roles: [Role.ADMIN, Role.TEACHER, Role.PARENT],
 

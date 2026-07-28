@@ -14,7 +14,7 @@ kenapa data user ga d simpen d local storage ?
 karena nnti dia kalau ganti lagi data nya ga bisa berubah langsung
 */
 export async function authLoader() {
-  console.log("auth loader");
+  console.log("--- auth loader --");
 
   const token = sessionService.getToken();
 

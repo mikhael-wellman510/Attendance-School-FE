@@ -12,7 +12,7 @@ export default function LoginPage() {
 
         <Form method="post">
           <div className="mb-4">
-            <label>Username</label>
+            <label>Usernames</label>
 
             <input
               name="email"

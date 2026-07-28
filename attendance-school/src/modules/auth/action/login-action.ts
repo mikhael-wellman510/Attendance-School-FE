@@ -13,7 +13,6 @@ export async function loginAction({ request }: { request: Request }) {
     email,
     password,
   });
-  console.log("Login Action");
 
   return redirect("/");
 }
