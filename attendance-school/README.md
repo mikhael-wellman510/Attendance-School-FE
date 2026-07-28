@@ -38,3 +38,7 @@ Authentication
 Performance
 -Suspense
 -Lazy Loading
+
+Query
+-Tanstack
+-Zustand

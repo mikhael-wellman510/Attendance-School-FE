@@ -5,6 +5,7 @@ import DashboardListPages from "@/modules/dashboard/pages/DashboardListPages";
 import SettingPages from "@/modules/setting/pages/SettingPages";
 import { SettingPageLazy } from "@/modules/setting/setting-lazy";
 import { Role } from "@/shared/constants/roles";
+import { RiFolderSettingsFill } from "react-icons/ri";
 
 export const settingRoutes: AppRoute = {
   id: "setting",
@@ -13,13 +14,13 @@ export const settingRoutes: AppRoute = {
 
   label: "Setting",
 
-  icon: "setting-icon",
+  icon: RiFolderSettingsFill,
 
   roles: [Role.ADMIN, Role.TEACHER],
 
   showInSidebar: true,
 
-  order: 8,
+  order: 4,
 
   children: [
     {

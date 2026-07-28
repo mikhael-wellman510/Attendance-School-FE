@@ -3,6 +3,7 @@ import StudentDetailPages from "@/modules/student/pages/StudentDetailPages";
 import StudentEditPages from "@/modules/student/pages/StudentEditPages";
 import StudentListPages from "@/modules/student/pages/StudentListPages";
 import { Role } from "@/shared/constants/roles";
+import { PiStudentBold } from "react-icons/pi";
 
 export const studentRoutes: AppRoute = {
   id: "student",
@@ -11,7 +12,7 @@ export const studentRoutes: AppRoute = {
 
   label: "Student",
 
-  icon: "student-icon",
+  icon: PiStudentBold,
 
   roles: [Role.ADMIN, Role.TEACHER],
 

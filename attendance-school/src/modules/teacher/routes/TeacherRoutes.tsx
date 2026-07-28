@@ -11,6 +11,7 @@ import {
   TeacherPageLazy,
 } from "@/modules/teacher/teacher-lazy";
 import { Role } from "@/shared/constants/roles";
+import { GiTeacher } from "react-icons/gi";
 
 export const teacherRoutes: AppRoute = {
   id: "teacher",
@@ -19,7 +20,7 @@ export const teacherRoutes: AppRoute = {
 
   label: "Teacher",
 
-  icon: "teacher-icon",
+  icon: GiTeacher,
 
   roles: [Role.ADMIN],
 

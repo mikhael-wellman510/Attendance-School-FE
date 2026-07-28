@@ -3,12 +3,13 @@ import DashboardLayout from "@/app/layouts/DashboardLayout";
 import { authLoader } from "@/app/router/auth-loader";
 import { guestLoader } from "@/app/router/guest-loader";
 import { roleLoader } from "@/app/router/role-loader";
+
 import { appRoutes } from "@/app/router/route-config";
 import { loginAction } from "@/modules/auth/action/login-action";
 import LoginPage from "@/modules/auth/pages/LoginPage";
 import ForbiddenPages from "@/modules/forbidden/pages/ForbiddenPages";
 import NotFoundPages from "@/modules/forbidden/pages/NotFoundPages";
-import { createBrowserRouter } from "react-router";
+import { createBrowserRouter, redirect } from "react-router";
 
 export const router = createBrowserRouter([
   {
@@ -36,10 +37,17 @@ export const router = createBrowserRouter([
 
     Component: DashboardLayout,
 
-    children: appRoutes.map(({ roles, ...appRoutes }) => ({
-      ...appRoutes,
-      loader: roleLoader(roles),
-    })),
+    children: [
+      {
+        index: true,
+        loader: () => redirect("/dashboard"),
+      },
+
+      ...appRoutes.map(({ roles, ...route }) => ({
+        ...route,
+        loader: roleLoader(roles),
+      })),
+    ],
   },
 
   {

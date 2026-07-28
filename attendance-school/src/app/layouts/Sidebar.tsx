@@ -13,9 +13,11 @@ import { MdSummarize } from "react-icons/md";
 import { RiFolderSettingsFill } from "react-icons/ri";
 import { IoLogOut } from "react-icons/io5";
 import School from "@/assets/images/smk1.png";
+import { NavLink } from "react-router";
 
 export default function Sidebar() {
   const user = useAuthStore((state) => state.user);
+  console.log("user : ", user);
 
   if (!user) return null;
 
@@ -40,7 +42,40 @@ export default function Sidebar() {
         </div>
         {/* Daftar isi sidebar */}
         <div className="flex flex-1 overflow-y-auto menu-scroll flex-col gap-2 px-1">
-          <div className="flex items-center gap-4 cursor-pointer rounded-lg p-2 hover:bg-[#29487a]">
+          {/* {menus.map((route) => {
+          const icon = route.icon;
+
+          return (
+            <NavLink key={route.id} to={`/${route.path}`}>
+              <p>Img : {icon}</p>
+
+              <span>{route.label}</span>
+            </NavLink>
+          );
+        })} */}
+
+          {menus.map((route, idx) => {
+            const Icons = route.icon;
+            return (
+              <NavLink key={route.id} to={`/${route.path}`}>
+                <div
+                  key={idx}
+                  className="flex items-center gap-4 cursor-pointer rounded-lg p-2 hover:bg-[#29487a]"
+                >
+                  <div>
+                    <Icons className="text-white text-xl" />
+                    {/* <AiOutlineDashboard className="text-white text-xl" /> */}
+                  </div>
+                  <div>
+                    <p className="text-[11px] font-semibold text-white">
+                      {route.label}
+                    </p>
+                  </div>
+                </div>
+              </NavLink>
+            );
+          })}
+          {/* <div className="flex items-center gap-4 cursor-pointer rounded-lg p-2 hover:bg-[#29487a]">
             <div>
               <AiOutlineDashboard className="text-white text-xl" />
             </div>
@@ -129,7 +164,7 @@ export default function Sidebar() {
                 School Settings
               </p>
             </div>
-          </div>
+          </div> */}
         </div>
 
         {/* Logout */}
@@ -142,18 +177,6 @@ export default function Sidebar() {
           </div>
         </div>
       </div>
-
-      {/* {menus.map((route) => {
-          const icon = route.icon;
-
-          return (
-            <NavLink key={route.id} to={`/${route.path}`}>
-              <p>Img : {icon}</p>
-
-              <span>{route.label}</span>
-            </NavLink>
-          );
-        })} */}
     </>
   );
 }

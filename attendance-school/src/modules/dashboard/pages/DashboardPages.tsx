@@ -1,7 +1,7 @@
 const DashboardPages = () => {
   return (
     <div>
-      <p>Dashboard page</p>
+      <p>Dashboard pages</p>
     </div>
   );
 };

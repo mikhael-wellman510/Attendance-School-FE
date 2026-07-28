@@ -4,10 +4,10 @@ import { redirect } from "react-router";
 //Ini cek apakah sudah login atau belum
 // jika sudah , direct ke dashboard "/"
 export async function guestLoader() {
-  console.log("session is auth : ", sessionService.isAuthenticated());
+  console.log("-- Guest Loader --");
 
   if (sessionService.isAuthenticated()) {
-    throw redirect("/");
+    throw redirect("/dashboard");
   }
 
   return null;
