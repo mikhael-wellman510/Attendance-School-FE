@@ -1,6 +1,6 @@
-import { getMe } from "@/modules/auth/api/auth.api";
 import { sessionService } from "@/modules/auth/services/session-service";
 import { useAuthStore } from "@/modules/auth/store/auth.store";
+import { getMeUseCase } from "@/modules/auth/usecases/login.usecase";
 import { redirect } from "react-router";
 
 /*
@@ -19,22 +19,18 @@ export async function authLoader() {
   const token = sessionService.getToken();
 
   if (!token) {
+    console.log("-- redirect login --");
+
     throw redirect("/login");
   }
 
-  const store = useAuthStore.getState();
+  try {
+    await sessionService.initialize();
 
-  if (!store.user) {
-    try {
-      const user = await getMe();
+    return null;
+  } catch {
+    sessionService.clear();
 
-      store.login(token, user);
-    } catch {
-      sessionService.clear();
-
-      throw redirect("/login");
-    }
+    throw redirect("/login");
   }
-
-  return null;
 }

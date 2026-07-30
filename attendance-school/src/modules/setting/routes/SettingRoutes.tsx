@@ -16,7 +16,7 @@ export const settingRoutes: AppRoute = {
 
   icon: RiFolderSettingsFill,
 
-  roles: [Role.ADMIN, Role.TEACHER],
+  roles: [Role.SUPER_ADMIN, Role.TEACHER],
 
   showInSidebar: true,
 

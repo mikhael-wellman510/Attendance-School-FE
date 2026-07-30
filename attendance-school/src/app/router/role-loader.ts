@@ -15,10 +15,14 @@ export function roleLoader(roles: Role[]) {
     const user = sessionService.getUser();
 
     if (!user) {
+      console.log("xx-- user not found --xx");
+
       throw redirect("/login");
     }
 
     if (!roles.includes(user.role)) {
+      console.log("--- forbidden --");
+
       throw redirect("/403");
     }
 

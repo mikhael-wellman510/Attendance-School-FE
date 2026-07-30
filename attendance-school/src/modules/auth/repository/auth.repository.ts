@@ -1,9 +1,23 @@
-import { loginApi } from "../api/auth.api";
+import { getMeApi, loginApi, refreshTokenApi } from "../api/auth.api";
 
-import type { LoginRequest, LoginResponse } from "../types/auth.types";
+import type {
+  LoginRequest,
+  LoginResponse,
+  RefreshTokenRequest,
+  RefreshTokenResponse,
+  User,
+} from "../types/auth.types";
 
 export const authRepository = {
-  login(payload: LoginRequest): Promise<LoginResponse> {
-    return loginApi(payload);
+  login(req: LoginRequest): Promise<LoginResponse> {
+    return loginApi(req);
+  },
+
+  refreshToken(req: RefreshTokenRequest): Promise<RefreshTokenResponse> {
+    return refreshTokenApi(req);
+  },
+
+  getMe(): Promise<User> {
+    return getMeApi();
   },
 };

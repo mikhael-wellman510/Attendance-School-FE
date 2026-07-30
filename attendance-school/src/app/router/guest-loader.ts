@@ -7,6 +7,8 @@ export async function guestLoader() {
   console.log("-- Guest Loader --");
 
   if (sessionService.isAuthenticated()) {
+    console.log("Autentikasi berhasil");
+
     throw redirect("/dashboard");
   }
 

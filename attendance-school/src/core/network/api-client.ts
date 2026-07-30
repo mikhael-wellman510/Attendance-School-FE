@@ -16,6 +16,10 @@ export const apiClient = axios.create({
   },
 });
 
+export const refreshClient = axios.create({
+  baseURL: env.API_URL,
+});
+
 apiClient.interceptors.request.use(requestInterceptor);
 
 apiClient.interceptors.response.use(responseSuccess, responseError);
