@@ -17,7 +17,7 @@ export const dashboardRoutes: AppRoute = {
 
   icon: AiOutlineDashboard,
 
-  roles: [Role.ADMIN, Role.TEACHER, Role.PARENT],
+  roles: [Role.SUPER_ADMIN, Role.TEACHER, Role.PARENT],
 
   showInSidebar: true,
 

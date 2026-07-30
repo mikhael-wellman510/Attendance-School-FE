@@ -1,15 +1,28 @@
-const TOKEN_KEY = "access_token";
-
+const ACCESS_TOKEN_KEY = "access_token";
+const REFRESH_TOKEN_KEY = "refresh_token";
 export const tokenStorage = {
-  get() {
-    return localStorage.getItem(TOKEN_KEY);
+  getAccessToken() {
+    return localStorage.getItem(ACCESS_TOKEN_KEY);
   },
 
-  set(token: string) {
-    localStorage.setItem(TOKEN_KEY, token);
+  getRefreshToken() {
+    return localStorage.getItem(REFRESH_TOKEN_KEY);
   },
 
+  setAccessToken(token: string) {
+    localStorage.setItem(ACCESS_TOKEN_KEY, token);
+  },
+
+  setRefreshToken(token: string) {
+    localStorage.setItem(REFRESH_TOKEN_KEY, token);
+  },
+
+  setToken(accessToken: string, refreshToken: string) {
+    this.setAccessToken(accessToken);
+    this.setRefreshToken(refreshToken);
+  },
   remove() {
-    localStorage.removeItem(TOKEN_KEY);
+    localStorage.removeItem(ACCESS_TOKEN_KEY);
+    localStorage.removeItem(ACCESS_TOKEN_KEY);
   },
 };

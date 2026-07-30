@@ -22,7 +22,7 @@ export const teacherRoutes: AppRoute = {
 
   icon: GiTeacher,
 
-  roles: [Role.ADMIN],
+  roles: [Role.SUPER_ADMIN],
 
   showInSidebar: true,
 

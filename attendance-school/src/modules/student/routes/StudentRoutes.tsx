@@ -14,7 +14,7 @@ export const studentRoutes: AppRoute = {
 
   icon: PiStudentBold,
 
-  roles: [Role.ADMIN, Role.TEACHER],
+  roles: [Role.SUPER_ADMIN, Role.TEACHER],
 
   showInSidebar: true,
 
